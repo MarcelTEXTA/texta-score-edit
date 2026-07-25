@@ -17,7 +17,10 @@ export default function Toolbar() {
       label: "Ouvrir",
       action: () => console.log("Open"),
     },
-    { separator: true },
+    {
+      separator: true,
+      label: "",
+    },
     {
       label: "Exporter",
       children: [

@@ -4,14 +4,8 @@ export default function Elements() {
   return (
     <div className="content-page">
       <div>
-        <h3>Propriétés</h3>
+        <h3>Bibliothèque symboles</h3>
       </div>
-      <select>
-        <option>Clé de Sol</option>
-        <option>Clé de Fa</option>
-      </select>
-
-      <input type="text" placeholder="Tonalité" />
     </div>
   );
 }
