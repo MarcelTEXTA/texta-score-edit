@@ -26,3 +26,38 @@ button svg {
 button:hover {
   background: var(--primary);
 }
+
+
+/* Menus */
+.menu-content {
+  min-width: 180px;
+  background-color: var(--bg);
+  border-radius: var(--radius);
+  padding: 5px;
+  box-shadow: 0px 10px 38px -10px rgba(22, 23, 24, 0.35), 
+              0px 10px 20px -15px rgba(22, 23, 24, 0.2);
+}
+
+/* Chaque ligne de menu */
+.menu-item {
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+}
+
+/* Style lors du survol ou de la sélection au clavier */
+.menu-item[data-highlighted] {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Ligne de séparation */
+.menu-separator {
+  height: 1px;
+  background-color: var(--border);
+  margin: 5px 0;
+}

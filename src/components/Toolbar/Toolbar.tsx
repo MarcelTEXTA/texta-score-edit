@@ -1,65 +1,52 @@
 import "./toolbar.css";
-import { useState, useRef, useEffect } from "react";
-import Menu from "../Menu/Menu";
-import type { MenuItem } from "../Menu/menu.types";
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
+import "../../styles/global.css"
 
+function closeApp() {
+  console.log("Fermeture de l'app")
+}
 
 export default function Toolbar() {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement | null>(null);
-
-  const menuItems: MenuItem[] = [
-    {
-      label: "Nouveau projet",
-      action: () => console.log("New project"),
-    },
-    {
-      label: "Ouvrir",
-      action: () => console.log("Open"),
-    },
-    {
-      separator: true,
-      label: "",
-    },
-    {
-      label: "Exporter",
-      children: [
-        {
-          label: "PDF",
-          action: () => console.log("PDF export"),
-        },
-        {
-          label: "PNG",
-          action: () => console.log("PNG export"),
-        },
-      ],
-    },
-  ];
-
-  // fermeture clic extérieur
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
-
-
   return (
     <div className="toolbar">
-      <div ref={ref} className="menu-wrapper">
-        <button onClick={() => setOpen(!open)}>Menu</button>
+      <DropdownMenu.Root>
+      
+        <DropdownMenu.Trigger className="menu-button">
+          Actions
+        </DropdownMenu.Trigger>
 
-        {open && (
-          <div className="dropdown">
-            <Menu items={menuItems} />
-          </div>
-        )}
-      </div>
+        <DropdownMenu.Portal>
+          
+          <DropdownMenu.Content className="menu-content" sideOffset={5}>
+            
+            <DropdownMenu.Item className="menu-item" onSelect={() => console.log('Open')}>
+              Nouvelle partition
+            </DropdownMenu.Item>
+            
+            <DropdownMenu.Item className="menu-item" onSelect={() => console.log('New')}>
+              Ouvrir partition
+            </DropdownMenu.Item>
+
+            <DropdownMenu.Item className="menu-item">
+              Enregistrer
+            </DropdownMenu.Item>
+
+            <DropdownMenu.Item className="menu-item">
+              Enregistrer sous
+            </DropdownMenu.Item>
+
+            <DropdownMenu.Separator className="menu-separator" />
+
+            <DropdownMenu.Item className="menu-item danger">
+              Paramètres
+            </DropdownMenu.Item>
+
+            <DropdownMenu.Arrow className="menu-arrow" />
+            
+          </DropdownMenu.Content>
+        </DropdownMenu.Portal>
+      
+      </DropdownMenu.Root>
       <button className="toolbar-icon">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
           <path
@@ -127,4 +114,4 @@ export default function Toolbar() {
       </button>
     </div>
   );
-}
+};
