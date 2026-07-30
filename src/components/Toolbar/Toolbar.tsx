@@ -2,10 +2,6 @@ import "./toolbar.css";
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import "../../styles/global.css"
 
-function closeApp() {
-  console.log("Fermeture de l'app")
-}
-
 export default function Toolbar() {
   return (
     <div className="toolbar">
@@ -34,6 +30,28 @@ export default function Toolbar() {
             <DropdownMenu.Item className="menu-item">
               Enregistrer sous
             </DropdownMenu.Item>
+
+            <DropdownMenu.Separator className="menu-separator" />
+
+            <DropdownMenu.Sub>
+              <DropdownMenu.SubTrigger className="menu-item">Importer</DropdownMenu.SubTrigger>
+              <DropdownMenu.SubContent className="menu-content">
+                <DropdownMenu.Item className="menu-item">Image</DropdownMenu.Item>
+                <DropdownMenu.Item className="menu-item">Music XML</DropdownMenu.Item>
+                <DropdownMenu.Item className="menu-item">Fichier audio</DropdownMenu.Item>
+              </DropdownMenu.SubContent>
+            </DropdownMenu.Sub>
+
+            <DropdownMenu.Sub>
+              <DropdownMenu.SubTrigger className="menu-item">Exporter</DropdownMenu.SubTrigger>
+              <DropdownMenu.SubContent  className="menu-content">
+                <DropdownMenu.Item className="menu-item">Image</DropdownMenu.Item>
+                <DropdownMenu.Item className="menu-item">Music XML</DropdownMenu.Item>
+                <DropdownMenu.Item className="menu-item">Fichier audio</DropdownMenu.Item>
+                <DropdownMenu.Item className="menu-item">Fichier MIDI</DropdownMenu.Item>
+                <DropdownMenu.Item className="menu-item">StudioX Project</DropdownMenu.Item>
+              </DropdownMenu.SubContent>
+            </DropdownMenu.Sub>
 
             <DropdownMenu.Separator className="menu-separator" />
 
