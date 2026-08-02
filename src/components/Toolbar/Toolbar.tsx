@@ -18,15 +18,12 @@ export default function Toolbar() {
             <DropdownMenu.Item className="menu-item" onSelect={() => console.log('Open')}>
               Nouvelle partition
             </DropdownMenu.Item>
-            
             <DropdownMenu.Item className="menu-item" onSelect={() => console.log('New')}>
               Ouvrir partition
             </DropdownMenu.Item>
-
             <DropdownMenu.Item className="menu-item">
               Enregistrer
             </DropdownMenu.Item>
-
             <DropdownMenu.Item className="menu-item">
               Enregistrer sous
             </DropdownMenu.Item>
@@ -50,6 +47,19 @@ export default function Toolbar() {
                 <DropdownMenu.Item className="menu-item">Fichier audio</DropdownMenu.Item>
                 <DropdownMenu.Item className="menu-item">Fichier MIDI</DropdownMenu.Item>
                 <DropdownMenu.Item className="menu-item">StudioX Project</DropdownMenu.Item>
+              </DropdownMenu.SubContent>
+            </DropdownMenu.Sub>
+
+            <DropdownMenu.Separator className="menu-separator" />
+
+            <DropdownMenu.Sub>
+              <DropdownMenu.SubTrigger className="menu-item">Aide</DropdownMenu.SubTrigger>
+              <DropdownMenu.SubContent  className="menu-content">
+                <DropdownMenu.Item className="menu-item">Site officiel de l'application</DropdownMenu.Item>
+                <DropdownMenu.Item className="menu-item">Documentations</DropdownMenu.Item>
+                <DropdownMenu.Separator className="menu-separator" />
+                <DropdownMenu.Item className="menu-item">À  propos du dévellopeur</DropdownMenu.Item>
+                <DropdownMenu.Item className="menu-item">À propos de TEXTA score edit</DropdownMenu.Item>
               </DropdownMenu.SubContent>
             </DropdownMenu.Sub>
 
