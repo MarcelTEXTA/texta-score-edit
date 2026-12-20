@@ -1,0 +1,4 @@
+[workspace]
+members = ["gpui"]
+default-members = ["gpui"]
+resolver = "3"

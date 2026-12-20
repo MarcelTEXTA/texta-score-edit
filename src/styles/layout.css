@@ -16,3 +16,144 @@
   flex: 1;
   overflow: hidden;
 }
+
+.workspace-tabs {
+  display: flex;
+  min-height: 0;
+  max-height: 260px;
+  flex: 0 0 230px;
+  flex-direction: column;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+
+.workspace-tab-list {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 5px 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.workspace-tab {
+  min-height: 32px;
+  border-radius: 7px 7px 0 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.workspace-tab.active {
+  background: var(--primary);
+}
+
+.workspace-tab-content {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 10px;
+}
+
+.workspace-hint {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.virtual-keyboard {
+  display: grid;
+  width: min(100%, 900px);
+  height: 155px;
+  grid-template-columns: repeat(14, minmax(32px, 1fr));
+  align-items: start;
+  margin: 0 auto;
+}
+
+.piano-key {
+  height: 125px;
+  border: 1px solid var(--border);
+  border-radius: 0 0 5px 5px;
+  background: #fff;
+  color: #333;
+  font-size: 10px;
+  vertical-align: top;
+}
+
+.piano-key.black-key {
+  height: 82px;
+  z-index: 1;
+  margin-right: -12px;
+  margin-left: -12px;
+  background: #393939;
+  color: #fff;
+}
+
+.midi-grid-scroll {
+  max-height: 205px;
+  overflow: auto;
+}
+
+.midi-grid {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(100, 20px);
+  gap: 1px;
+}
+
+.midi-cell {
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--bg);
+}
+
+.midi-cell.active {
+  background: var(--primary);
+}
+
+.annotation-editor,
+.auxiliary-placeholder,
+.auxiliary-placeholder label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.annotation-editor {
+  flex-direction: column;
+}
+
+.annotation-editor textarea {
+  width: min(100%, 700px);
+  min-height: 120px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  resize: vertical;
+}
+
+.auxiliary-placeholder label {
+  flex-direction: column;
+}
+
+.auxiliary-placeholder input {
+  min-width: 280px;
+  min-height: 32px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+}
+
+@media (max-height: 700px) {
+  .workspace-tabs {
+    flex-basis: 185px;
+  }
+}

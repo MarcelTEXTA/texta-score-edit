@@ -1,5 +1,13 @@
-export type Clef = "treble" | "bass";
-export type NoteDuration = "whole" | "half" | "quarter" | "eighth";
+export type Clef = "treble" | "bass" | "alto";
+export type NoteDuration =
+  | "whole"
+  | "half"
+  | "quarter"
+  | "eighth"
+  | "sixteenth"
+  | "thirtySecond"
+  | "sixtyFourth"
+  | "oneTwentyEighth";
 export type PageSize = "A4" | "A3" | "A5";
 export type SidebarTab = "property" | "page" | "view" | "elements";
 export type EditorTool = "select" | "edit" | "eraser" | "scissors" | "duplicate";
@@ -11,6 +19,13 @@ export interface ScoreElement {
   step: number;
   duration: NoteDuration;
   rest: boolean;
+  accidental?: "sharp" | "flat" | "natural";
+}
+
+export interface ScoreText {
+  text: string;
+  x: number;
+  y: number;
 }
 
 export interface ScoreDocument {
@@ -24,6 +39,8 @@ export interface ScoreDocument {
   pageSize: PageSize;
   orientation: "portrait" | "landscape";
   elements: ScoreElement[];
+  accidentals: string[];
+  symbols: ScoreText[];
   referenceImage?: string;
 }
 
@@ -40,6 +57,8 @@ export const INITIAL_SCORE: ScoreDocument = {
   pageSize: "A4",
   orientation: "portrait",
   elements: [],
+  accidentals: [],
+  symbols: [],
 };
 
 const VALID_KEYS = [
@@ -59,6 +78,10 @@ export const DURATION_IN_BEATS: Record<NoteDuration, number> = {
   half: 2,
   quarter: 1,
   eighth: 0.5,
+  sixteenth: 0.25,
+  thirtySecond: 0.125,
+  sixtyFourth: 0.0625,
+  oneTwentyEighth: 0.03125,
 };
 const SAFE_IMAGE_DATA_URL =
   /^data:image\/(?:png|jpeg|webp|gif|bmp|avif);base64,/i;
@@ -77,7 +100,7 @@ export function isScoreDocument(value: unknown): value is ScoreDocument {
     Number(candidate.timeNumerator) < 1 ||
     Number(candidate.timeNumerator) > 12 ||
     ![2, 4, 8].includes(Number(candidate.timeDenominator)) ||
-    (candidate.clef !== "treble" && candidate.clef !== "bass") ||
+    !["treble", "bass", "alto"].includes(String(candidate.clef)) ||
     !VALID_KEYS.includes(String(candidate.keySignature)) ||
     !Number.isInteger(candidate.measureCount) ||
     Number(candidate.measureCount) < 1 ||
@@ -90,7 +113,25 @@ export function isScoreDocument(value: unknown): value is ScoreDocument {
     (candidate.referenceImage !== undefined &&
       (typeof candidate.referenceImage !== "string" ||
         candidate.referenceImage.length > 8_000_000 ||
-        !SAFE_IMAGE_DATA_URL.test(candidate.referenceImage)))
+        !SAFE_IMAGE_DATA_URL.test(candidate.referenceImage))) ||
+    (candidate.accidentals !== undefined &&
+      (!Array.isArray(candidate.accidentals) ||
+        candidate.accidentals.length > 7 ||
+        candidate.accidentals.some(
+          (accidental) => !["#", "b", "♯", "♭"].includes(String(accidental)),
+        ))) ||
+    (candidate.symbols !== undefined &&
+      (!Array.isArray(candidate.symbols) ||
+        candidate.symbols.length > 1024 ||
+        candidate.symbols.some(
+          (symbol) =>
+            typeof symbol !== "object" ||
+            symbol === null ||
+            typeof symbol.text !== "string" ||
+            symbol.text.length > 200 ||
+            !Number.isInteger(symbol.x) ||
+            !Number.isInteger(symbol.y),
+        )))
   ) {
     return false;
   }
@@ -104,7 +145,7 @@ export function isScoreDocument(value: unknown): value is ScoreDocument {
     if (
       !isScoreElement(element) ||
       element.measure >= Number(candidate.measureCount) ||
-      element.beat * 2 !== Math.round(element.beat * 2) ||
+      element.beat * 128 !== Math.round(element.beat * 128) ||
       element.beat + DURATION_IN_BEATS[element.duration] > beatsPerMeasure
     ) {
       return false;
@@ -131,9 +172,20 @@ function isScoreElement(value: unknown): value is ScoreElement {
     Number.isInteger(element.step) &&
     Number(element.step) >= -14 &&
     Number(element.step) <= 24 &&
-    ["whole", "half", "quarter", "eighth"].includes(
+    [
+      "whole",
+      "half",
+      "quarter",
+      "eighth",
+      "sixteenth",
+      "thirtySecond",
+      "sixtyFourth",
+      "oneTwentyEighth",
+    ].includes(
       String(element.duration),
     ) &&
-    typeof element.rest === "boolean"
+    typeof element.rest === "boolean" &&
+    (element.accidental === undefined ||
+      ["sharp", "flat", "natural"].includes(element.accidental))
   );
 }

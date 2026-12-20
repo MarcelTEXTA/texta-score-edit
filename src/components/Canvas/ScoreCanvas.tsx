@@ -32,6 +32,10 @@ const REST_SYMBOLS: Record<NoteDuration, string> = {
   half: "𝄼",
   quarter: "𝄽",
   eighth: "𝄾",
+  sixteenth: "𝄿",
+  thirtySecond: "𝅀",
+  sixtyFourth: "𝅁",
+  oneTwentyEighth: "𝅂",
 };
 
 function getPageDimensions(
@@ -182,7 +186,11 @@ function drawScore(
     STAFF_TOP + 22,
   );
   ctx.font = "60px serif";
-  ctx.fillText(score.clef === "treble" ? "𝄞" : "𝄢", 88, STAFF_TOP + 54);
+  ctx.fillText(
+    score.clef === "treble" ? "𝄞" : score.clef === "alto" ? "𝄡" : "𝄢",
+    88,
+    STAFF_TOP + 54,
+  );
 
   const staffStart = 60;
   const staffEnd = staffStart + score.measureCount * measureWidth;
@@ -209,6 +217,24 @@ function drawScore(
   ctx.moveTo(staffEnd, STAFF_TOP - 4);
   ctx.lineTo(staffEnd, STAFF_TOP + 4 * STAFF_LINE_SPACING + 4);
   ctx.stroke();
+
+  ctx.fillStyle = "#171717";
+  ctx.font = "22px serif";
+  score.accidentals.forEach((accidental, index) => {
+    ctx.fillText(
+      accidental === "#" || accidental === "♯" ? "♯" : "♭",
+      120 + index * 15,
+      STAFF_TOP + (index % 2 === 0 ? 20 : 32),
+    );
+  });
+  ctx.font = "16px Inter, sans-serif";
+  score.symbols.forEach((symbol) => {
+    ctx.fillText(
+      symbol.text,
+      60 + ((symbol.x - 50) * measureWidth) / 200,
+      STAFF_TOP + (symbol.y - 50) * 1.2,
+    );
+  });
 
   const baseDegree = score.clef === "treble" ? 2 : 4;
   const baseOctave = score.clef === "treble" ? 4 : 2;
@@ -249,6 +275,21 @@ function drawScore(
       ctx.font = "30px serif";
       ctx.fillText(REST_SYMBOLS[element.duration], x, STAFF_TOP + 34);
       continue;
+    }
+
+    const accidentalGlyph =
+      element.accidental === "sharp"
+        ? "♯"
+        : element.accidental === "flat"
+          ? "♭"
+          : element.accidental === "natural"
+            ? "♮"
+            : "";
+    if (accidentalGlyph) {
+      ctx.fillStyle = "#171717";
+      ctx.textAlign = "center";
+      ctx.font = "18px serif";
+      ctx.fillText(accidentalGlyph, x - 15, y + 6);
     }
 
     const ledgerSteps: number[] = [];
@@ -292,7 +333,7 @@ function drawScore(
     ctx.font = "10px Inter, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(
-      `${noteName}${accidentalByNote.get(noteName) ?? ""}${octave}`,
+      `${noteName}${accidentalGlyph || accidentalByNote.get(noteName) || ""}${octave}`,
       x,
       STAFF_TOP + 82,
     );

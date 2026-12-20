@@ -8,7 +8,8 @@ import {
   downloadBlob,
   playScore,
 } from "../../editor/export";
-import { parseScoreFile, serializeScoreXml } from "../../editor/scoreFile";
+import { parseScoreFile } from "../../editor/scoreFile";
+import { serializePythonScore } from "../../editor/pythonScore";
 import "./toolbar.css";
 
 function safeFilename(title: string) {
@@ -58,11 +59,17 @@ export default function Toolbar() {
   }, []);
 
   function saveScore() {
-    const blob = new Blob([serializeScoreXml(score)], {
-      type: "application/xml",
-    });
-    downloadBlob(blob, `${safeFilename(score.title)}.score`);
-    markSaved();
+    try {
+      const blob = new Blob([serializePythonScore(score)], {
+        type: "application/json",
+      });
+      downloadBlob(blob, `${safeFilename(score.title)}.score`);
+      markSaved();
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "La partition n’a pas pu être enregistrée.";
+      window.alert(`Enregistrement impossible : ${message}`);
+    }
   }
 
   function createNewScore() {
@@ -201,7 +208,7 @@ export default function Toolbar() {
 
   function showGuide() {
     window.alert(
-      "Choisissez une durée et l’outil Écriture, puis cliquez sur la portée. Sélectionnez et déplacez les notes, utilisez la gomme ou les ciseaux, et dupliquez avec Ctrl/Cmd + D. Les partitions sont enregistrées en XML au format .score ; les anciens fichiers JSON restent importables.",
+      "Choisissez une durée et l’outil Écriture, puis cliquez sur la portée. Sélectionnez et déplacez les notes, utilisez la gomme ou les ciseaux, et dupliquez avec Ctrl/Cmd + D. Les partitions sont enregistrées au format JSON .score compatible avec l’application PyQt5 ; les anciens fichiers XML restent importables.",
     );
   }
 
@@ -223,7 +230,7 @@ export default function Toolbar() {
               Ouvrir une partition (.score)…
             </DropdownMenu.Item>
             <DropdownMenu.Item className="menu-item" onSelect={saveScore}>
-              Enregistrer en .score (XML)
+              Enregistrer en .score (JSON PyQt5)
             </DropdownMenu.Item>
             {score.referenceImage && (
               <DropdownMenu.Item
@@ -277,7 +284,7 @@ export default function Toolbar() {
       </DropdownMenu.Root>
 
       <div className="toolbar-separator" />
-      <button type="button" className="toolbar-action" onClick={saveScore} title="Enregistrer la partition au format XML .score">
+      <button type="button" className="toolbar-action" onClick={saveScore} title="Enregistrer la partition au format JSON .score compatible PyQt5">
         <span aria-hidden="true">▣</span> Enregistrer
       </button>
       {isDirty && (

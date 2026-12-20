@@ -1,5 +1,9 @@
 import { isScoreDocument } from "./model";
 import type { ScoreDocument } from "./model";
+import {
+  parseConcatenatedPythonNotes,
+  parsePythonScore,
+} from "./pythonScore";
 
 function escapeXml(value: string) {
   return value
@@ -124,6 +128,8 @@ export function parseScoreXml(xml: string): ScoreDocument {
     pageSize: childText(root, "page-size"),
     orientation: childText(root, "orientation"),
     elements,
+    accidentals: [],
+    symbols: [],
     ...(referenceImage === undefined ? {} : { referenceImage }),
   };
 
@@ -138,9 +144,20 @@ export function parseScoreFile(text: string, fileName: string) {
     fileName.toLowerCase().endsWith(".json") || text.trimStart().startsWith("{");
   if (!isLegacyJson) return parseScoreXml(text);
 
-  const candidate: unknown = JSON.parse(text);
-  if (!isScoreDocument(candidate)) {
-    throw new Error("Le fichier JSON ne contient pas une partition valide.");
+  let candidate: unknown;
+  try {
+    candidate = JSON.parse(text);
+  } catch {
+    return parseConcatenatedPythonNotes(text);
   }
-  return candidate;
+  if (isScoreDocument(candidate)) {
+    return {
+      ...candidate,
+      accidentals: candidate.accidentals ?? [],
+      symbols: candidate.symbols ?? [],
+    };
+  }
+  const pythonScore = parsePythonScore(candidate);
+  if (pythonScore) return pythonScore;
+  throw new Error("Le fichier JSON ne contient pas une partition valide.");
 }

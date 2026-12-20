@@ -27,8 +27,6 @@ debug/
 target/
 
 
-gpui/Cargo.lock
-
 gpui/**/*.rs.bk
 
 gpui/*.pdb

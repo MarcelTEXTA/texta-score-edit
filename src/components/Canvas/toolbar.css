@@ -42,18 +42,17 @@
 }
 
 .canvas-toolbar .tool-button.active {
-  border-color: var(--primary);
-  background: var(--primary-soft);
+  background: var(--primary);
   color: var(--accent);
 }
 
 .canvas-toolbar button:hover:not(:disabled) {
-  border-color: var(--primary);
+  background-color: var(--primary-soft);
   color: var(--accent);
 }
 
 .canvas-toolbar .tool-button.active:hover {
-  background: var(--primary-soft);
+  background: var(--primary-hover);
 }
 
 .toolbar-divider {
