@@ -42,6 +42,15 @@ jobs:
       - uses: actions/checkout@v7
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libfontconfig-dev libxkbcommon-x11-dev
+      # gpui/Cargo.toml only declares gpui_platform for Linux: add it here for the other systems
+      - if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          cat >> gpui/Cargo.toml <<'EOF'
+
+          [target.'cfg(not(target_os = "linux"))'.dependencies]
+          gpui_platform = { git = "https://github.com/zed-industries/zed", tag = "v1.27.0", features = ["font-kit", "runtime_shaders"] }
+          EOF
       - run: rustup update stable && rustup default stable
       - run: cargo build --release --locked
       - name: Package
