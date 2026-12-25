@@ -30,3 +30,6 @@ target/
 gpui/**/*.rs.bk
 
 gpui/*.pdb
+
+# OS generated files
+package-lock.json
