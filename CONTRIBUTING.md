@@ -6,8 +6,11 @@ Merci pour l'intérêt porté à ce projet ! Comme cette application React fonct
 
 ## 1. Démarrer en Local
 1. Forker le dépôt et cloner ta copie en local :
-   git clone https://github.com/MarcelTEXTA/texta-score-edit.git
-   cd texta-score-edit
+```Bash
+git clone https://github.com/MarcelTEXTA/texta-score-edit.git
+cd texta-score-edit
+
+```
 2. Installer les dépendances :
    npm install
 3. Lancer le serveur de développement :
