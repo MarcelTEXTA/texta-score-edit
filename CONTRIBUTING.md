@@ -12,9 +12,11 @@ cd texta-score-edit
 
 ```
 2. Installer les dépendances :
-   npm install
+   `npm install`
 3. Lancer le serveur de développement :
-   npm run dev
+   `npm run dev`
+
+> En cas de soucis de démo, veuillez mentionnez le probème dans une Issue.
 
 ---
 
